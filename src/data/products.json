@@ -1,0 +1,137 @@
+[
+  {
+    "id": "p1",
+    "name": "Chemise lin premium « Tana »",
+    "category": "Mode",
+    "priceAr": 145000,
+    "oldPriceAr": 180000,
+    "rating": 4.7,
+    "reviewCount": 128,
+    "description": "Lin lavé respirant, coupe décontractée, boutons en nacre véritable. Cousue à Antananarivo par un atelier partenaire certifié commerce équitable.",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [{ "name": "Blanc", "hex": "#F5F5F5" }, { "name": "Bleu ciel", "hex": "#A8C6E8" }, { "name": "Sable", "hex": "#D9C9A8" }],
+    "gradients": ["linear-gradient(135deg,#A8C6E8 0%,#7fa3cc 100%)", "linear-gradient(135deg,#F5F5F5 0%,#d9d9d9 100%)", "linear-gradient(135deg,#D9C9A8 0%,#b8a67e 100%)"],
+    "badge": "Promo",
+    "stock": 34,
+    "reviews": [
+      { "author": "Miora R.", "rating": 5, "comment": "Qualité incroyable pour le prix, le lin est doux dès le premier lavage.", "date": "2026-06-28" },
+      { "author": "Jean-Marc D.", "rating": 4, "comment": "Très belle coupe, taille un peu grand, prenez une taille en dessous.", "date": "2026-06-15" }
+    ]
+  },
+  {
+    "id": "p2",
+    "name": "Casque sans fil ANC « Onja »",
+    "category": "Tech",
+    "priceAr": 385000,
+    "rating": 4.8,
+    "reviewCount": 342,
+    "description": "Réduction de bruit active, 40 h d'autonomie, charge rapide USB-C (10 min = 4 h d'écoute), double appairage Bluetooth 5.3.",
+    "colors": [{ "name": "Noir", "hex": "#1c1c1c" }, { "name": "Bleu nuit", "hex": "#1B2A6B" }],
+    "gradients": ["linear-gradient(135deg,#1B2A6B 0%,#101a45 100%)", "linear-gradient(135deg,#3a3a3a 0%,#1c1c1c 100%)"],
+    "badge": "Top vente",
+    "stock": 18,
+    "reviews": [
+      { "author": "Tahiry A.", "rating": 5, "comment": "L'ANC est bluffant dans le taxi-be. Meilleur achat de l'année.", "date": "2026-07-01" },
+      { "author": "Sarah L.", "rating": 5, "comment": "Autonomie réelle conforme, très confortable même avec des lunettes.", "date": "2026-06-20" },
+      { "author": "Rivo M.", "rating": 4, "comment": "Excellent son, l'étui est un peu volumineux.", "date": "2026-06-08" }
+    ]
+  },
+  {
+    "id": "p3",
+    "name": "Vanille Bourbon Grand Cru — 10 gousses",
+    "category": "Épicerie fine",
+    "priceAr": 68000,
+    "rating": 5.0,
+    "reviewCount": 89,
+    "description": "Gousses de 16-18 cm, taux de vanilline exceptionnel, récolte 2025 de la SAVA. Tube sous vide pour préserver les arômes.",
+    "gradients": ["linear-gradient(135deg,#4a2c17 0%,#2b1a0e 100%)", "linear-gradient(135deg,#8a5a2e 0%,#4a2c17 100%)"],
+    "badge": "Top vente",
+    "stock": 120,
+    "reviews": [
+      { "author": "Chef Nirina", "rating": 5, "comment": "Je les utilise au restaurant : parfum extraordinaire, clientes conquises.", "date": "2026-06-30" },
+      { "author": "Claire B.", "rating": 5, "comment": "Envoyées en France à ma famille, elles n'en reviennent pas de la qualité.", "date": "2026-06-12" }
+    ]
+  },
+  {
+    "id": "p4",
+    "name": "Lampe artisanale raphia « Mirana »",
+    "category": "Maison",
+    "priceAr": 95000,
+    "rating": 4.6,
+    "reviewCount": 54,
+    "description": "Abat-jour tressé main en raphia naturel, pied en palissandre récupéré, douille E27 standard. Chaque pièce est unique.",
+    "colors": [{ "name": "Naturel", "hex": "#D9C9A8" }, { "name": "Teinté noyer", "hex": "#8a5a2e" }],
+    "gradients": ["linear-gradient(135deg,#D9C9A8 0%,#b8a67e 100%)", "linear-gradient(135deg,#8a5a2e 0%,#5c3b1e 100%)"],
+    "badge": "Nouveau",
+    "stock": 12,
+    "reviews": [
+      { "author": "Hoby R.", "rating": 5, "comment": "La lumière qu'elle diffuse le soir est magique. Superbe finition.", "date": "2026-07-02" }
+    ]
+  },
+  {
+    "id": "p5",
+    "name": "Sneakers urbaines « Lalana »",
+    "category": "Mode",
+    "priceAr": 225000,
+    "oldPriceAr": 260000,
+    "rating": 4.5,
+    "reviewCount": 201,
+    "description": "Semelle amortissante recyclée, tige en toile enduite déperlante, renforts sans couture. Pensées pour les pavés de Tana.",
+    "sizes": ["38", "39", "40", "41", "42", "43", "44"],
+    "colors": [{ "name": "Blanc/Jaune", "hex": "#FFC93C" }, { "name": "Navy", "hex": "#1B2A6B" }],
+    "gradients": ["linear-gradient(135deg,#FFC93C 0%,#e0a917 100%)", "linear-gradient(135deg,#1B2A6B 0%,#0f1a45 100%)"],
+    "badge": "Promo",
+    "stock": 47,
+    "reviews": [
+      { "author": "Fetra L.", "rating": 5, "comment": "Ultra confortables, je marche 8 km/jour avec.", "date": "2026-06-25" },
+      { "author": "Aina S.", "rating": 4, "comment": "Le jaune est encore plus beau en vrai. Légères salissures visibles.", "date": "2026-06-18" }
+    ]
+  },
+  {
+    "id": "p6",
+    "name": "Batterie externe 20 000 mAh « Herin'ny »",
+    "category": "Tech",
+    "priceAr": 125000,
+    "rating": 4.4,
+    "reviewCount": 167,
+    "description": "Charge rapide 22,5 W, trois sorties simultanées, écran de charge LED. L'assurance anti-délestage.",
+    "gradients": ["linear-gradient(135deg,#2b2b2b 0%,#111 100%)", "linear-gradient(135deg,#FFC93C 0%,#d9a41e 100%)"],
+    "stock": 63,
+    "reviews": [
+      { "author": "Toky R.", "rating": 5, "comment": "Recharge mon téléphone 5 fois. Indispensable pendant les coupures.", "date": "2026-06-29" },
+      { "author": "Vero A.", "rating": 4, "comment": "Un peu lourde mais très efficace.", "date": "2026-06-10" }
+    ]
+  },
+  {
+    "id": "p7",
+    "name": "Plaid coton bio tissé main",
+    "category": "Maison",
+    "priceAr": 78000,
+    "rating": 4.9,
+    "reviewCount": 73,
+    "description": "140 × 200 cm, coton bio filé et tissé dans les hautes terres, teintures végétales. Doux, lourd, parfait pour l'hiver tananarivien.",
+    "colors": [{ "name": "Écru rayé", "hex": "#efe6d8" }, { "name": "Indigo", "hex": "#2c3e6b" }],
+    "gradients": ["linear-gradient(135deg,#efe6d8 0%,#cbbfa8 100%)", "linear-gradient(135deg,#2c3e6b 0%,#1B2A6B 100%)"],
+    "badge": "Nouveau",
+    "stock": 25,
+    "reviews": [
+      { "author": "Lova M.", "rating": 5, "comment": "On sent le travail artisanal, il est magnifique sur le canapé.", "date": "2026-07-03" }
+    ]
+  },
+  {
+    "id": "p8",
+    "name": "Café Arabica torréfaction artisanale — 500 g",
+    "category": "Épicerie fine",
+    "priceAr": 42000,
+    "rating": 4.7,
+    "reviewCount": 156,
+    "description": "100 % arabica des hautes terres, torréfié chaque semaine par petits lots, notes de chocolat et d'agrumes. Grains ou moulu.",
+    "sizes": ["Grains", "Moulu"],
+    "gradients": ["linear-gradient(135deg,#4a2c17 0%,#241208 100%)", "linear-gradient(135deg,#8a5a2e 0%,#4a2c17 100%)"],
+    "stock": 200,
+    "reviews": [
+      { "author": "Mamy T.", "rating": 5, "comment": "Le meilleur café que j'ai bu à Tana, torréfaction parfaite.", "date": "2026-06-27" },
+      { "author": "Julie F.", "rating": 4, "comment": "Très bon, j'aurais aimé une mouture plus fine pour l'expresso.", "date": "2026-06-14" }
+    ]
+  }
+]
