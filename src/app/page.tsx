@@ -1,103 +1,206 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, ShieldCheck, Sparkles, Truck, Wallet } from "lucide-react";
+
+import { useProducts } from "@/hooks/use-api";
+import { ProductCard } from "@/components/shop/product-card";
+import { formatAr } from "@/lib/utils";
+
+const PERKS = [
+  { icon: Truck, title: "Livraison rapide", text: "24-48 h sur Antananarivo, offerte dès 200 000 Ar." },
+  { icon: Wallet, title: "Mobile Money", text: "MVola, Orange & Airtel Money — paiement sécurisé." },
+  { icon: ShieldCheck, title: "Produits vérifiés", text: "Qualité contrôlée, retours faciles sous 7 jours." },
+];
+
+const CATEGORIES = [
+  { name: "Mode", gradient: "linear-gradient(135deg,#A8C6E8,#1B2A6B)" },
+  { name: "Tech", gradient: "linear-gradient(135deg,#2b2b2b,#111)" },
+  { name: "Maison", gradient: "linear-gradient(135deg,#D9C9A8,#8a5a2e)" },
+  { name: "Épicerie fine", gradient: "linear-gradient(135deg,#8a5a2e,#241208)" },
+];
+
+export default function HomePage() {
+  const { data: products, isLoading } = useProducts();
+
+  const topSales = (products ?? []).filter((p) => p.badge === "Top vente").slice(0, 4);
+  const bestValue = (products ?? []).slice(0, 4);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <>
+      {/* HERO */}
+      <section className="relative overflow-hidden bg-encre text-white">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(600px_400px_at_85%_10%,rgb(255_201_60/0.25)_0%,transparent_60%)]"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:py-24">
+          <div>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-signal"
+            >
+              <Sparkles className="size-3.5" /> {products?.length ?? "…"} produits, livrés chez vous
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08 }}
+              className="mt-5 font-display text-5xl font-bold leading-[1.05] md:text-6xl"
+            >
+              Tout Madagascar,
+              <br />
+              <span className="text-signal">dans un panier.</span>
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.16 }}
+              className="mt-5 max-w-md text-[15px] leading-relaxed text-white/70"
+            >
+              Mode, tech, maison et épicerie fine sélectionnées avec soin. Paiement
+              Mobile Money, livraison express, retours faciles.
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.24 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <Link
+                href="/boutique"
+                className="flex items-center gap-2 rounded-full bg-signal px-7 py-3.5 text-sm font-bold text-encre shadow-lg shadow-signal/30 transition-transform hover:scale-[1.02]"
+              >
+                Explorer la boutique <ArrowRight className="size-4" />
+              </Link>
+              <Link
+                href="/suivi"
+                className="flex items-center gap-2 rounded-full border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Suivre ma commande
+              </Link>
+            </motion.div>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* Catégories mosaïque */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.2 }}
+            className="grid grid-cols-2 gap-4"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            {CATEGORIES.map((cat, i) => (
+              <Link
+                key={cat.name}
+                href={`/boutique?cat=${encodeURIComponent(cat.name)}`}
+                className="group relative h-36 overflow-hidden rounded-3xl"
+                style={{ marginTop: i % 2 ? 24 : 0 }}
+              >
+                <div
+                  aria-hidden
+                  className="absolute inset-0 transition-transform duration-500 group-hover:scale-110"
+                  style={{ background: cat.gradient }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                <span className="absolute bottom-4 left-4 font-display text-lg font-bold">
+                  {cat.name}
+                </span>
+              </Link>
+            ))}
+          </motion.div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      {/* Avantages */}
+      <section className="mx-auto max-w-6xl px-5 py-10">
+        <div className="grid gap-4 md:grid-cols-3">
+          {PERKS.map((p) => (
+            <div key={p.title} className="flex gap-4 rounded-3xl border border-encre/8 bg-white p-6">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-signal/15 text-signal-fonce">
+                <p.icon className="size-5" />
+              </span>
+              <div>
+                <h2 className="font-display text-base font-semibold">{p.title}</h2>
+                <p className="mt-1 text-sm text-ardoise">{p.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Top ventes */}
+      <ProductRow title="Les tops ventes" subtitle="Ce que Tana s'arrache en ce moment." loading={isLoading} products={topSales.length ? topSales : bestValue} />
+
+      {/* Bandeau promo */}
+      <section className="mx-auto max-w-6xl px-5 py-6">
+        <div className="relative overflow-hidden rounded-[2rem] bg-signal px-8 py-12 text-encre md:px-14">
+          <div className="relative max-w-lg">
+            <p className="font-display text-3xl font-bold leading-snug">
+              −10 % sur votre première commande
+            </p>
+            <p className="mt-2 text-sm text-encre/70">
+              Utilisez le code <strong className="rounded-md bg-encre px-2 py-0.5 font-mono text-signal">TSENA10</strong> au moment du paiement.
+            </p>
+            <Link
+              href="/boutique"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-encre px-7 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+            >
+              J&apos;en profite <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <span aria-hidden className="absolute -bottom-6 right-6 font-display text-[150px] font-bold leading-none text-encre/10">
+            −10%
+          </span>
+        </div>
+      </section>
+
+      {/* Nouveautés */}
+      <ProductRow
+        title="À découvrir"
+        subtitle="Les dernières trouvailles sélectionnées par l'équipe."
+        loading={isLoading}
+        products={(products ?? []).slice(2, 6)}
+        cta
+      />
+    </>
+  );
+}
+
+function ProductRow({
+  title,
+  subtitle,
+  products,
+  loading,
+  cta,
+}: {
+  title: string;
+  subtitle: string;
+  products: ReturnType<typeof useProducts>["data"];
+  loading: boolean;
+  cta?: boolean;
+}) {
+  return (
+    <section className="mx-auto max-w-6xl px-5 py-10">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="font-display text-2xl font-bold md:text-3xl">{title}</h2>
+          <p className="mt-1 text-sm text-ardoise">{subtitle}</p>
+        </div>
+        {cta && (
+          <Link href="/boutique" className="text-sm font-semibold text-signal-fonce hover:underline">
+            Voir toute la boutique →
+          </Link>
+        )}
+      </div>
+      <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {loading
+          ? Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-80 animate-pulse rounded-3xl bg-nuage" />
+            ))
+          : (products ?? []).map((p) => <ProductCard key={p.id} product={p} />)}
+      </div>
+    </section>
   );
 }
